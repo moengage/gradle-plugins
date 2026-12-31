@@ -1,10 +1,14 @@
 package com.moengage.gradle.android.library.plugin
 
 import com.android.build.api.dsl.LibraryExtension
+import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import com.moengage.gradle.android.library.plugin.configs.HybridConfigurablePluginConfig
 import com.moengage.gradle.android.library.plugin.configuration.static.CompileOptionConfiguration
 import com.moengage.gradle.android.library.plugin.configuration.static.SDKVersionConfiguration
+import com.moengage.gradle.android.library.plugin.utils.AGP_MAJOR_VERSION_BUILT_IN_KOTLIN
 import com.moengage.gradle.android.library.plugin.utils.PLUGIN_ID_ANDROID_LIBRARY
+import com.moengage.gradle.android.library.plugin.utils.PLUGIN_ID_KOTLIN_ANDROID
+import com.moengage.gradle.android.library.plugin.utils.PROPERTY_BUILT_IN_KOTLIN
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 
@@ -45,6 +49,17 @@ public class HybridModuleConfigPlugin : Plugin<Project> {
                     HybridConfigurablePluginConfig::class.java,
                     this,
                     extensions.getByType(LibraryExtension::class.java))
+
+        /** Returns true if AGP compiles Kotlin itself. */
+        private fun Project.isBuiltInKotlinEnabled(): Boolean {
+            val agpVersion =
+                extensions.getByType(LibraryAndroidComponentsExtension::class.java).pluginVersion
+            if (agpVersion.major < AGP_MAJOR_VERSION_BUILT_IN_KOTLIN) return false
+            return providers
+                .gradleProperty(PROPERTY_BUILT_IN_KOTLIN)
+                .map { it.toBoolean() }
+                .getOrElse(true)
+        }
     }
 
     /**
@@ -54,6 +69,9 @@ public class HybridModuleConfigPlugin : Plugin<Project> {
      */
     override fun apply(project: Project) {
         project.plugins.apply(PLUGIN_ID_ANDROID_LIBRARY)
+        if (!project.isBuiltInKotlinEnabled()) {
+            project.plugins.apply(PLUGIN_ID_KOTLIN_ANDROID)
+        }
         project.configurePluginConfigExtension()
 
         project.extensions.configure(LibraryExtension::class.java) {

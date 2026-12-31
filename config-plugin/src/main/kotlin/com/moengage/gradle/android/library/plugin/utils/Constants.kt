@@ -10,10 +10,15 @@ internal const val JACOCO_VERSION = "0.8.14"
 
 // Plugin IDs
 internal const val PLUGIN_ID_ANDROID_LIBRARY = "com.android.library"
+internal const val PLUGIN_ID_KOTLIN_ANDROID = "org.jetbrains.kotlin.android"
 internal const val PLUGIN_ID_KOTLIN_SERIALIZATION = "org.jetbrains.kotlin.plugin.serialization"
 internal const val PLUGIN_ID_RELEASE = "com.moengage.plugin.maven.publish"
 internal const val PLUGIN_ID_DOKKA = "org.jetbrains.dokka"
 internal const val PLUGIN_ID_JACOCO = "jacoco"
+
+// Gradle Properties
+internal const val PROPERTY_BUILT_IN_KOTLIN = "android.builtInKotlin"
+internal const val AGP_MAJOR_VERSION_BUILT_IN_KOTLIN = 9
 
 // Defaults
 internal const val DEFAULT_ANDROID_RUNNER = "androidx.test.runner.AndroidJUnitRunner"
