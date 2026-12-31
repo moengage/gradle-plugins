@@ -1,3 +1,9 @@
+# Release Date
+
+## Release Version
+
+- [patch] SDK-715: Added AGP 8 support and Kotlin Android plugin fallback in the hybrid config plugin when built-in Kotlin is unavailable
+
 # 27-11-2026
 
 ## 2.1.0

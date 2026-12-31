@@ -32,7 +32,7 @@ public abstract class BuildFeatureConfiguration @Inject constructor() : Configur
         if (buildConfigFields.get().isEmpty()) return
 
         libraryExtension.apply {
-            buildFeatures.buildConfig = true
+            buildFeatures { buildConfig = true }
 
             defaultConfig {
                 buildConfigFields.get().forEach { field ->
